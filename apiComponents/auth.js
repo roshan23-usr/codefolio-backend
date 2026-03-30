@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken"
 
 const router = express.Router()
 export default router;
-const secretkey="codefoliobyroshan"
+// const secretkey=process.env.JWT_SECRET
 
 router.post("/registration", async(req, res) => {
 
@@ -44,7 +44,7 @@ router.post("/login", async (req, res) => {
         if(dbvalues.password === password){
 
             const payload={userEmail:dbvalues.userEmail,_id:dbvalues._id}
-            const jwttoken=jwt.sign(payload,secretkey,{expiresIn:"0.5h"})
+            const jwttoken=jwt.sign(payload,process.env.JWT_SECRET,{expiresIn:"0.5h"})
             res.status(200).json({error:false,message:"LOGIN SUCCESS",data:payload,token:jwttoken})
 
         }else{
@@ -68,7 +68,7 @@ export function authguard(req,res,next){
     }
 
     try {
-        const tokendecode=jwt.verify(token,secretkey);
+        const tokendecode=jwt.verify(token,process.env.JWT_SECRET);
         req.user=tokendecode
         next()
     } catch (err) {
